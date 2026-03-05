@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <link rel="stylesheet" href="overlay.css">
+  <title>Interview Assistant</title>
+</head>
+<body>
+
+  <div id="controlbar">
+    <span class="cb-label">HUD</span>
+    <div class="cb-sep"></div>
+
+    <div class="cb-group">
+      <button class="cb-btn" id="btn-capture" title="Capture screen (Ctrl+Shift+Space)">
+        <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      </button>
+      <button class="cb-btn" id="btn-region" title="Select region (Ctrl+Shift+R)">
+        <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      </button>
+    </div>
+
+    <div class="cb-sep"></div>
+
+    <div class="cb-group">
+      <button class="cb-btn" id="btn-scroll-up" title="Scroll up (Ctrl+Shift+Up)">▲</button>
+      <button class="cb-btn" id="btn-play" title="Auto-scroll (Space)">▶</button>
+      <button class="cb-btn" id="btn-scroll-down" title="Scroll down (Ctrl+Shift+Down)">▼</button>
+    </div>
+
+    <div class="cb-group">
+      <button class="cb-btn" id="btn-slower" title="Slower">−</button>
+      <span class="speed-label" id="speed-label">2×</span>
+      <button class="cb-btn" id="btn-faster" title="Faster">+</button>
+    </div>
+
+    <div class="cb-sep"></div>
+
+    <div class="cb-group">
+      <button class="cb-btn" id="btn-font-down" title="Smaller text">A−</button>
+      <button class="cb-btn" id="btn-font-up" title="Larger text">A+</button>
+    </div>
+
+    <div class="cb-sep"></div>
+
+    <div class="cb-group">
+      <button class="cb-btn" id="btn-copy" title="Copy answer">⎘</button>
+      <button class="cb-btn" id="btn-clear" title="Clear">✕</button>
+    </div>
+
+    <div class="cb-spacer">
+      <span class="drag-handle" title="Drag to move">⠿⠿⠿</span>
+    </div>
+
+    <div class="cb-group">
+      <button class="cb-btn" id="btn-settings" title="Settings (Ctrl+Shift+S)">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+      <button class="cb-btn" id="btn-hide" title="Hide (Ctrl+Shift+H)">
+        <svg viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="panel-idle" class="panel">
+    <p><kbd>Ctrl+Shift+Space</kbd> full screen &nbsp;·&nbsp; <kbd>Ctrl+Shift+R</kbd> region &nbsp;·&nbsp; <kbd>Space</kbd> pause scroll</p>
+  </div>
+
+  <div id="panel-loading" class="panel hidden">
+    <div class="spinner"></div>
+    <p id="loading-msg">Analyzing...</p>
+  </div>
+
+  <div id="panel-result" class="panel hidden">
+    <div id="scroll-bar"><div id="scroll-progress"></div></div>
+    <div id="hud-content"></div>
+  </div>
+
+  <div id="panel-error" class="panel hidden">
+    <p id="error-msg"></p>
+    <button id="btn-dismiss">OK</button>
+  </div>
+
+  <script src="overlay.js"></script>
+</body>
+</html>

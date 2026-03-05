@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.20);
+      cursor: crosshair;
+      user-select: none;
+    }
+
+    #selection {
+      position: absolute;
+      border: 2px solid #00d4ff;
+      display: none;
+      /* Darken everything outside the selection box */
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.38);
+    }
+
+    #hint {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: rgba(255,255,255,0.85);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+      pointer-events: none;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    #hint small {
+      display: block;
+      font-size: 12px;
+      color: rgba(255,255,255,0.55);
+      margin-top: 4px;
+    }
+
+    #coords {
+      position: fixed;
+      top: 10px;
+      left: 12px;
+      color: #00d4ff;
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 12px;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.9);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="selection"></div>
+  <div id="hint">
+    Click and drag to select a region
+    <small>Press Escape to cancel</small>
+  </div>
+  <div id="coords"></div>
+
+  <script src="selector.js"></script>
+</body>
+</html>

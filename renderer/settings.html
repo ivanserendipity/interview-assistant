@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>Settings — Interview Assistant</title>
+  <style>
+    :root {
+      --accent: #0078d4;
+      --border: #d0d0d0;
+      --bg: #f8f9fa;
+      --text: #1a1a2e;
+      --text-dim: #555;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      font-size: 13px;
+      color: var(--text);
+      background: var(--bg);
+      padding: 20px 24px 24px;
+    }
+
+    h1 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--text);
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    label small {
+      font-weight: 400;
+      color: var(--text-dim);
+      font-size: 11px;
+    }
+
+    input[type="password"],
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+      background: white;
+      transition: border-color 0.15s;
+    }
+
+    input[type="password"]:focus,
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(0,120,212,0.15);
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+    }
+
+    .range-label {
+      width: 38px;
+      text-align: right;
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    .hotkeys-section {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-bottom: 20px;
+    }
+
+    .hotkeys-section h2 {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    table { width: 100%; border-collapse: collapse; }
+
+    table td {
+      padding: 4px 0;
+      font-size: 12px;
+    }
+
+    table td:first-child {
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-weight: 600;
+      color: var(--accent);
+      width: 200px;
+    }
+
+    table td:last-child { color: var(--text-dim); }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    button#btn-save {
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 8px 20px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    button#btn-save:hover { background: #005fa3; }
+
+    #save-status {
+      font-size: 12px;
+      color: #16a34a;
+      font-weight: 600;
+    }
+
+    .api-key-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .api-key-row input { flex: 1; }
+
+    .btn-toggle {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      cursor: pointer;
+      padding: 0 10px;
+      font-size: 12px;
+      color: var(--text-dim);
+      flex-shrink: 0;
+    }
+
+    .btn-toggle:hover { background: #f0f0f0; }
+  </style>
+</head>
+<body>
+  <h1>Interview Assistant — Settings</h1>
+
+  <div class="form-group">
+    <label>Claude API Key <small>(stored locally)</small></label>
+    <div class="api-key-row">
+      <input type="password" id="api-key" placeholder="sk-ant-api03-...">
+      <button class="btn-toggle" id="btn-toggle-key">Show</button>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>Model</label>
+    <select id="model">
+      <option value="claude-sonnet-4-6">claude-sonnet-4-6 — Recommended (fast + smart)</option>
+      <option value="claude-opus-4-6">claude-opus-4-6 — Most capable (slower)</option>
+      <option value="claude-haiku-4-5-20251001">claude-haiku-4-5 — Fastest (less detail)</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Interview Topic</label>
+    <select id="topic">
+      <option value="coding">DSA / Coding Algorithms</option>
+      <option value="system-design">System Design</option>
+      <option value="behavioral">Behavioral (STAR)</option>
+      <option value="language">Language-Specific</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Preferred Language <small>(used when language is not detected in screenshot)</small></label>
+    <select id="language">
+      <option value="python">Python</option>
+      <option value="javascript">JavaScript</option>
+      <option value="typescript">TypeScript</option>
+      <option value="java">Java</option>
+      <option value="cpp">C++</option>
+      <option value="go">Go</option>
+      <option value="rust">Rust</option>
+      <option value="csharp">C#</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Overlay Opacity</label>
+    <div class="range-row">
+      <input type="range" id="opacity" min="30" max="100" step="1" value="92">
+      <span class="range-label" id="opacity-label">92%</span>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>Custom System Prompt <small>(leave blank to use built-in prompt)</small></label>
+    <textarea id="system-prompt" placeholder="Optional: override the default AI instruction prompt..."></textarea>
+  </div>
+
+  <div class="hotkeys-section">
+    <h2>Hotkeys</h2>
+    <table>
+      <tr><td>Ctrl+Shift+Space</td><td>Capture full screen and analyze</td></tr>
+      <tr><td>Ctrl+Shift+R</td><td>Select screen region to analyze</td></tr>
+      <tr><td>Ctrl+Shift+H</td><td>Toggle overlay visibility</td></tr>
+      <tr><td>Ctrl+Shift+S</td><td>Open this settings window</td></tr>
+    </table>
+  </div>
+
+  <div class="btn-row">
+    <button id="btn-save">Save Settings</button>
+    <span id="save-status"></span>
+  </div>
+
+  <script src="settings.js"></script>
+</body>
+</html>
